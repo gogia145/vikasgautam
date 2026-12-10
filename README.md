@@ -26,7 +26,7 @@ Search `index.html` for these and update them:
 
 | What | Where |
 |---|---|
-| Your domain | Find and replace `https://www.example.com/` with your real URL in **index.html, robots.txt, sitemap.xml and llms.txt** |
+| Site address | Set to `https://gogia145.github.io/vikasgautam/` in **index.html, robots.txt, sitemap.xml and llms.txt**. If you move to a custom domain later, find and replace it in those four files |
 | Phone / WhatsApp | Commented-out block marked `PHONE` in the contact section |
 | Other profiles | LinkedIn and Upwork are hidden from visitors. Search engines and AI tools still see them through `<link rel="me">` tags in the `<head>`, `"sameAs"` in the JSON-LD and `llms.txt`. Add new profiles in all three places |
 | AI project case studies | The **AI, agents & apps** section is live. When you have AI projects to show, replace the placeholder card marked `AI` in the Projects section with the real name, description and link |
@@ -76,6 +76,8 @@ A hidden "honeypot" field blocks basic spam bots. If spam becomes a problem, del
 - **Structured data (JSON-LD)** in `index.html` describes you (Person), your services and the countries you serve (ProfessionalService), and includes the FAQ (FAQPage). Google and AI answers use this to understand who you are. Check it at https://search.google.com/test/rich-results.
 - **Target keywords** are worked into the title, description, headings and FAQ: freelance WordPress developer, Shopify developer, Shopify Plus developer, custom Shopify theme development, WooCommerce developer, website designer and developer, website speed optimization, AI agent development, AI chatbot development, Claude API / ChatGPT integration, custom application development, iOS app development.
 
+**Note for GitHub Pages project sites:** search engines only read `robots.txt` at the root of a domain (`https://gogia145.github.io/robots.txt`), not inside `/vikasgautam/`. Every crawler is allowed by default anyway, so nothing is blocked. The sitemap still works: submit `https://gogia145.github.io/vikasgautam/sitemap.xml` directly in Google Search Console and Bing Webmaster Tools. If you later move to a custom domain, `robots.txt` will take effect automatically.
+
 To rank internationally, the site needs more than these files:
 1. Submit `sitemap.xml` in **Google Search Console** and **Bing Webmaster Tools**. ChatGPT search uses Bing's index.
 2. Put the site URL on your LinkedIn profile and in your Upwork profile/portfolio (Contact info + Featured), Upwork/Fiverr and GitHub profiles. Ask clients whether you can be credited in their site footers.
@@ -83,5 +85,5 @@ To rank internationally, the site needs more than these files:
 4. Add real project screenshots, and later a short case-study page per project. Unique content is what ranks.
 
 ## After going live
-- Replace `https://www.example.com/` with your real URL. Then test the share preview at https://www.opengraph.xyz.
+- Test the share preview of https://gogia145.github.io/vikasgautam/ at https://www.opengraph.xyz.
 - Submit the site to Google Search Console and check PageSpeed Insights.
