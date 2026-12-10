@@ -35,4 +35,4 @@ User-agent: CCBot
 Allow: /
 
 # Replace example.com with your real domain
-Sitemap: https://www.example.com/sitemap.xml
+Sitemap: https://gogia145.github.io/vikasgautam/sitemap.xml
