@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Replace https://www.example.com/ with your real domain -->
+<!-- Replace https://gogia145.github.io/vikasgautam/ with your real domain -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://www.example.com/</loc>
+    <loc>https://gogia145.github.io/vikasgautam/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://www.example.com/assets/profile.jpg</image:loc></image:image>
+    <image:image><image:loc>https://gogia145.github.io/vikasgautam/assets/profile.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.example.com/llms.txt</loc>
+    <loc>https://gogia145.github.io/vikasgautam/llms.txt</loc>
     <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.example.com/assets/resume.pdf</loc>
+    <loc>https://gogia145.github.io/vikasgautam/assets/resume.pdf</loc>
     <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
   </url>
