@@ -1,10 +1,10 @@
-
 # robots.txt — Vikas Gautam portfolio
 # Search engines and AI assistants are welcome to read and cite this site.
 
 User-agent: *
 Allow: /
 
+# AI search & assistant crawlers (explicitly allowed)
 User-agent: GPTBot
 Allow: /
 User-agent: OAI-SearchBot
@@ -34,4 +34,5 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://gogia145.github.io/vikasgautam/sitemap.xml
+# Replace example.com with your real domain
+Sitemap: https://www.example.com/sitemap.xml

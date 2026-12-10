@@ -29,7 +29,7 @@ Search `index.html` for these and update them:
 | Your domain | Find and replace `https://www.example.com/` with your real URL in **index.html, robots.txt, sitemap.xml and llms.txt** |
 | Phone / WhatsApp | Commented-out block marked `PHONE` in the contact section |
 | Other profiles | LinkedIn and Upwork are hidden from visitors. Search engines and AI tools still see them through `<link rel="me">` tags in the `<head>`, `"sameAs"` in the JSON-LD and `llms.txt`. Add new profiles in all three places |
-| AI applications details | Comments marked `AI` in the Expertise, Services, Projects and Tools sections. Replace the placeholder text with real project names, descriptions and links |
+| AI project case studies | The **AI, agents & apps** section is live. When you have AI projects to show, replace the placeholder card marked `AI` in the Projects section with the real name, description and link |
 | Resume | Replace `assets/resume.pdf` with your latest version (keep the same file name) |
 
 ### Adding real project screenshots
@@ -74,7 +74,7 @@ A hidden "honeypot" field blocks basic spam bots. If spam becomes a problem, del
 - **llms.txt** is a plain-text profile that AI assistants can read quickly: services, experience, projects, contact. Update it whenever you update the site.
 - **sitemap.xml** lists your pages for search engines.
 - **Structured data (JSON-LD)** in `index.html` describes you (Person), your services and the countries you serve (ProfessionalService), and includes the FAQ (FAQPage). Google and AI answers use this to understand who you are. Check it at https://search.google.com/test/rich-results.
-- **Target keywords** are worked into the title, description, headings and FAQ: freelance WordPress developer, Shopify developer, Shopify Plus developer, custom Shopify theme development, WooCommerce developer, website designer and developer, website speed optimization.
+- **Target keywords** are worked into the title, description, headings and FAQ: freelance WordPress developer, Shopify developer, Shopify Plus developer, custom Shopify theme development, WooCommerce developer, website designer and developer, website speed optimization, AI agent development, AI chatbot development, Claude API / ChatGPT integration, custom application development, iOS app development.
 
 To rank internationally, the site needs more than these files:
 1. Submit `sitemap.xml` in **Google Search Console** and **Bing Webmaster Tools**. ChatGPT search uses Bing's index.

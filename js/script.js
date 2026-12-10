@@ -129,6 +129,16 @@
     });
   });
 
+  /* ---------- "Discuss a project" links preselect the service in the form ---------- */
+  $$('a[data-service]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var sel = document.getElementById('f-service');
+      if (!sel) return;
+      var want = a.getAttribute('data-service');
+      for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === want) sel.selectedIndex = i;
+    });
+  });
+
   /* ---------- Contact form (FormSubmit) ----------
      Sends inquiries to your inbox through https://formsubmit.co — no server
      needed, so it works on GitHub Pages. The first submission triggers a

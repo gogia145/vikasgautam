@@ -1,13 +1,13 @@
 # Vikas Gautam — Freelance WordPress & Shopify Website Designer & Developer
 
-> Vikas Gautam is a remote website designer and developer specializing in WordPress and Shopify, with 10+ years of experience (since January 2016) and 50+ websites delivered for clients in the United States, Canada, Australia and the Middle East (including the UAE). He also provides SEO, website speed optimization and digital marketing. Available for full-time, contract and remote work.
+> Vikas Gautam is a remote website designer and developer specializing in WordPress and Shopify, with 10+ years of experience (since January 2016) and 50+ websites delivered for clients in the United States, Canada, Australia and the Middle East (including the UAE). He also builds AI agents, AI chatbots, custom applications and iOS/mobile apps with Claude and ChatGPT, and provides SEO, website speed optimization and digital marketing. Available for full-time, contract and remote work.
 
 ## Contact
 - Email: vikasgautam2507@zohomail.in
 - LinkedIn: https://www.linkedin.com/in/vikas-gautam-37b3a222/
 - Upwork: https://www.upwork.com/freelancers/~010a822447a4685dbe
-- Website: https://gogia145.github.io/vikasgautam/
-- Resume (PDF): https://gogia145.github.io/vikasgautam/assets/resume.pdf
+- Website: https://www.example.com/
+- Resume (PDF): https://www.example.com/assets/resume.pdf
 
 ## Core services
 - WordPress website design and development (custom PHP themes, Elementor, WPBakery)
@@ -21,7 +21,14 @@
 - Email marketing and automation: Klaviyo, Mailchimp, Zapier, Pipedrive
 - Third-party, CRM and REST API integrations
 - Website maintenance and support
-- AI-based applications using Claude, ChatGPT and other AI models
+
+## AI, agents & apps (in-demand services)
+- AI agent development: autonomous agents built on Claude and ChatGPT that automate multi-step work across CRMs, stores, inboxes and APIs
+- AI chatbot development: custom AI chatbots for websites, Shopify stores and WordPress sites, trained on the client's products, pages and FAQs
+- Claude API and ChatGPT / OpenAI API integration
+- Custom application development: web apps, dashboards, portals and AI-powered internal tools
+- iOS and mobile app development with AI features
+- Adding AI to existing WordPress and Shopify websites
 
 ## Experience
 - Senior WordPress / Shopify Developer (Freelance), SmartPoint & Independent Clients, Remote — Jan 2016 to present
@@ -53,11 +60,11 @@
 - [Darksword Armory](https://www.darksword-armory.com)
 
 ## Skills and tools
-HTML5, CSS3, JavaScript, PHP, Shopify Liquid, WordPress, Shopify, Shopify Plus, WooCommerce, Craft CMS, Elementor, WPBakery, Bootstrap, jQuery, REST APIs, MySQL, Git, GitHub, Google Analytics, Google Tag Manager, PageSpeed Insights, Semrush, Google Ads, Klaviyo, Mailchimp, Zapier, Pipedrive, Claude, ChatGPT
+HTML5, CSS3, JavaScript, PHP, Shopify Liquid, WordPress, Shopify, Shopify Plus, WooCommerce, Craft CMS, Elementor, WPBakery, Bootstrap, jQuery, REST APIs, MySQL, Git, GitHub, Google Analytics, Google Tag Manager, PageSpeed Insights, Semrush, Google Ads, Klaviyo, Mailchimp, Zapier, Pipedrive, Claude, Claude API, ChatGPT, OpenAI API, AI agents, AI chatbots, iOS app development, mobile app development
 
 ## Education
 - Master of Computer Applications (MCA), Punjab Technical University
 - Bachelor of Computer Applications (BCA), Himachal Pradesh University
 
 ## Good fit for
-Businesses looking to hire a freelance or remote WordPress developer, Shopify developer, Shopify Plus expert, WooCommerce developer, or a website designer who also handles SEO, speed optimization and digital marketing.
+Businesses looking to hire a freelance or remote WordPress developer, Shopify developer, Shopify Plus expert, WooCommerce developer, a website designer who also handles SEO, speed optimization and digital marketing, or an AI developer for AI agents, AI chatbots, custom applications and iOS apps built with Claude and ChatGPT.
