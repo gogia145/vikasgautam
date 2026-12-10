@@ -757,9 +757,17 @@
       </div>
     </div>
 
-    <form class="form reveal" id="contact-form" novalidate>
+    <!-- Contact form powered by FormSubmit (formsubmit.co) — works on GitHub Pages, no server needed.
+         The very first submission sends an activation email to vikasgautam2507@zohomail.in; click "Activate Form" once.
+         After activation, FormSubmit shows a random string you can use instead of the email in
+         action="" and in FORM_ENDPOINT (js/script.js) to hide your address from spam bots. -->
+    <form class="form reveal" id="contact-form" action="https://formsubmit.co/vikasgautam2507@zohomail.in" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="New portfolio inquiry">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <h3>Send a project inquiry</h3>
-      <p>Share a few details and your email app will open with the message ready to send.</p>
+      <p>Share a few details and I'll get back to you by email, usually within 24 hours.</p>
       <div class="f-row">
         <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
         <div class="field"><label for="f-email">Email address</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
@@ -777,7 +785,7 @@
         </div>
       </div>
       <div class="field"><label for="f-msg">Project details</label><textarea id="f-msg" name="message" required placeholder="What are you building, and what would success look like?"></textarea><span class="err" aria-live="polite"></span></div>
-      <button class="btn btn--primary" type="submit">Send inquiry <svg><use href="#i-arrow"/></svg></button>
+      <button class="btn btn--primary" type="submit" id="form-submit">Send inquiry <svg><use href="#i-arrow"/></svg></button>
       <p class="form__status" id="form-status" role="status"></p>
     </form>
   </div>

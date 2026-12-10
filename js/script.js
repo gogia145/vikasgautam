@@ -129,18 +129,23 @@
     });
   });
 
-  /* ---------- Contact form ----------
-     No server needed: validates, then opens the visitor's email app with the
-     inquiry pre-filled to the address below. To collect submissions on a
-     server instead (Netlify Forms / Formspree), see README.md. */
+  /* ---------- Contact form (FormSubmit) ----------
+     Sends inquiries to your inbox through https://formsubmit.co — no server
+     needed, so it works on GitHub Pages. The first submission triggers a
+     one-time activation email; click "Activate Form" in it.
+     After activation you can swap the email below for the random string
+     FormSubmit gives you, to keep your address hidden from bots. */
   var EMAIL = 'vikasgautam2507@zohomail.in';
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL;
   var form = $('#contact-form');
   var status = $('#form-status');
+  var submitBtn = $('#form-submit');
   function setErr(input, msg) {
     var err = input.parentNode.querySelector('.err');
     input.setAttribute('aria-invalid', msg ? 'true' : 'false');
     if (err) err.textContent = msg || '';
   }
+  function setStatus(text, cls) { status.className = 'form__status' + (cls ? ' ' + cls : ''); status.textContent = text; }
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -150,20 +155,46 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { setErr(email, 'Please enter a valid email address.'); ok = false; } else setErr(email, '');
       if (msg.value.trim().length < 10) { setErr(msg, 'Please add a few details about your project.'); ok = false; } else setErr(msg, '');
       if (!ok) {
-        status.className = 'form__status';
-        status.textContent = 'Please fix the highlighted fields.';
+        setStatus('Please fix the highlighted fields.');
         var bad = form.querySelector('[aria-invalid="true"]');
         if (bad) bad.focus();
         return;
       }
+      if (form.elements._honey && form.elements._honey.value) return; // spam bot
+
       var service = form.elements.service.value;
-      var budget = form.elements.budget.value || 'Not specified';
-      var subject = 'Project inquiry: ' + service + ' — ' + name.value.trim();
-      var body = 'Name: ' + name.value.trim() + '\nEmail: ' + email.value.trim() + '\nService: ' + service +
-        '\nBudget: ' + budget + '\n\nProject details:\n' + msg.value.trim();
-      window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      status.className = 'form__status ok';
-      status.textContent = 'Your email app should open with the message ready to send. If it doesn\'t, email ' + EMAIL + ' directly.';
+      var payload = {
+        name: name.value.trim(),
+        email: email.value.trim(),
+        service: service,
+        budget: form.elements.budget.value || 'Not specified',
+        message: msg.value.trim(),
+        _subject: 'New portfolio inquiry: ' + service + ' — ' + name.value.trim(),
+        _replyto: email.value.trim(),
+        _template: 'table',
+        _captcha: 'false'
+      };
+
+      submitBtn.disabled = true;
+      setStatus('Sending your message…');
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+        .then(function (r) {
+          if (r.ok && String(r.data.success) === 'true') {
+            form.reset();
+            setStatus('Thank you! Your message has been sent. I\'ll reply to ' + payload.email + ' soon.', 'ok');
+          } else {
+            throw new Error((r.data && r.data.message) || 'Send failed');
+          }
+        })
+        .catch(function () {
+          setStatus('Sorry, the message could not be sent right now. Please email me directly at ' + EMAIL + '.');
+        })
+        .then(function () { submitBtn.disabled = false; });
     });
   }
 })();

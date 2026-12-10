@@ -38,12 +38,14 @@ Search `index.html` for these and update them:
 
 Until you add a screenshot, each card shows a branded browser mock-up.
 
-### Contact form
-Out of the box, the form checks the visitor's input and then opens their email app with the inquiry already filled in for vikasgautam2507@zohomail.in. It works on any host with no setup.
+### Contact form (FormSubmit, works on GitHub Pages)
+The form sends inquiries to **vikasgautam2507@zohomail.in** through [FormSubmit](https://formsubmit.co). It's free, needs no account and needs no server.
 
-To receive submissions directly instead:
-- **Netlify Forms:** add `name="contact" method="POST" data-netlify="true"` to the `<form>` tag. In `js/script.js`, delete the `window.location.href = 'mailto:...'` line and add `form.submit();` in its place.
-- **Formspree** (any host): create a form at formspree.io, add `action="https://formspree.io/f/YOUR_ID" method="POST"` to the `<form>` tag, then make the same change in `js/script.js`.
+1. **Activate it once.** After the site is live, submit the form yourself. FormSubmit emails vikasgautam2507@zohomail.in an activation link. Click **Activate Form**. Until you do, messages aren't delivered (check your spam folder for the email).
+2. **Optional: hide your email from bots.** After activation, FormSubmit shows a random string (like `a1b2c3d4e5...`). Replace the email address with that string in two places: `action="https://formsubmit.co/..."` in `index.html`, and `EMAIL` in `js/script.js`. Keep the real address in the `EMAIL` fallback message if you want visitors to see it.
+3. Each message arrives as a neat table: name, email, service, budget and message. Hitting **Reply** in your inbox answers the visitor directly.
+
+A hidden "honeypot" field blocks basic spam bots. If spam becomes a problem, delete the `_captcha` lines in `index.html` and `js/script.js`, which turns on FormSubmit's captcha.
 
 ---
 
