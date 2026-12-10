@@ -1,0 +1,63 @@
+# Vikas Gautam — Freelance WordPress & Shopify Website Designer & Developer
+
+> Vikas Gautam is a remote website designer and developer specializing in WordPress and Shopify, with 10+ years of experience (since January 2016) and 50+ websites delivered for clients in the United States, Canada, Australia and the Middle East (including the UAE). He also provides SEO, website speed optimization and digital marketing. Available for full-time, contract and remote work.
+
+## Contact
+- Email: vikasgautam2507@zohomail.in
+- LinkedIn: https://www.linkedin.com/in/vikas-gautam-37b3a222/
+- Upwork: https://www.upwork.com/freelancers/~010a822447a4685dbe
+- Website: https://www.example.com/
+- Resume (PDF): https://www.example.com/assets/resume.pdf
+
+## Core services
+- WordPress website design and development (custom PHP themes, Elementor, WPBakery)
+- Shopify and Shopify Plus store development, custom Online Store 2.0 themes in Liquid
+- eCommerce and WooCommerce solutions, payment gateways and checkout
+- Website redesign and theme customization
+- Website speed and Core Web Vitals optimization (achieved 90–95+ Core Web Vitals; 95+ Google PageSpeed on WordPress sites)
+- SEO and technical SEO (Semrush, Google Analytics, Google Tag Manager)
+- Google Ads, YouTube Ads and PPC
+- Social media marketing: Facebook (including retargeting), Instagram, YouTube, LinkedIn
+- Email marketing and automation: Klaviyo, Mailchimp, Zapier, Pipedrive
+- Third-party, CRM and REST API integrations
+- Website maintenance and support
+- AI-based applications using Claude, ChatGPT and other AI models
+
+## Experience
+- Senior WordPress / Shopify Developer (Freelance), SmartPoint & Independent Clients, Remote — Jan 2016 to present
+  - Designed, developed and maintained 50+ WordPress and Shopify websites, including Shopify Plus and custom 2.0 builds
+  - Built custom Shopify themes with reusable sections, reducing clients' dependency on developers
+  - Improved Core Web Vitals scores to 90–95+
+  - Integrated CRMs, marketing automation, payment gateways and APIs
+
+## Selected projects
+### Shopify
+- [Everyday Dose](https://www.everydaydose.com): custom Shopify
+- [Beach Bunny Swimwear](https://www.beachbunnyswimwear.com): Shopify Plus
+- [NIOSTEM](https://niostem.com): custom Shopify
+- [Bloom Baby](https://www.bloombaby.com): Shopify Plus
+- [Nux Active](https://nuxactive.com): custom Online Store 2.0 build
+- [NKD](https://wearnkd.com): custom build
+- [RM Health Supplies](https://rmhealthsupplies.ca): custom build
+- [Silk Roll](https://silkroll.com): custom build
+- [Glide SUP](https://www.glidesup.com): custom build
+
+### WordPress
+- [Hearty Health Clinic](https://heartyhealthclinic.com)
+- [Lyons Health & Wellness](https://lyonshealthandwellness.com)
+- [Care Registries](https://careregistries.com)
+- [Airwave](https://www.airwave.us)
+- [Zero Code Girl](https://www.zerocodegirl.com)
+- [Whiteboard](https://www.whiteboard.is)
+- [WeBalloonz](https://www.weballoonz.com)
+- [Darksword Armory](https://www.darksword-armory.com)
+
+## Skills and tools
+HTML5, CSS3, JavaScript, PHP, Shopify Liquid, WordPress, Shopify, Shopify Plus, WooCommerce, Craft CMS, Elementor, WPBakery, Bootstrap, jQuery, REST APIs, MySQL, Git, GitHub, Google Analytics, Google Tag Manager, PageSpeed Insights, Semrush, Google Ads, Klaviyo, Mailchimp, Zapier, Pipedrive, Claude, ChatGPT
+
+## Education
+- Master of Computer Applications (MCA), Punjab Technical University
+- Bachelor of Computer Applications (BCA), Himachal Pradesh University
+
+## Good fit for
+Businesses looking to hire a freelance or remote WordPress developer, Shopify developer, Shopify Plus expert, WooCommerce developer, or a website designer who also handles SEO, speed optimization and digital marketing.
