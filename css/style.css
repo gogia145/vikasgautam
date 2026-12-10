@@ -393,6 +393,11 @@ a.c-item:hover { border-color: var(--blue-2); }
 .form .btn { width: 100%; }
 .form__status { margin-top: 14px; font-size: 14.5px; color: var(--ink-2); min-height: 1.4em; }
 .form__status.ok { color: var(--green); }
+.form__status.err { color: #ffb08a; }
+.form__status:not(:empty) { padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.form__status.ok:not(:empty) { background: rgba(61,220,151,.08); border-color: rgba(61,220,151,.35); }
+.form__status.err:not(:empty) { background: rgba(255,122,51,.08); border-color: rgba(255,122,51,.35); }
+#form-submit:disabled { opacity: .6; cursor: progress; }
 @media (max-width: 900px) { .contact__grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .f-row { grid-template-columns: 1fr; gap: 0; } }
 

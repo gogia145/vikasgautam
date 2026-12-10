@@ -156,55 +156,78 @@
     if (err) err.textContent = msg || '';
   }
   function setStatus(text, cls) { status.className = 'form__status' + (cls ? ' ' + cls : ''); status.textContent = text; }
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = form.elements.name, email = form.elements.email, msg = form.elements.message;
-      var ok = true;
-      if (!name.value.trim()) { setErr(name, 'Please enter your name.'); ok = false; } else setErr(name, '');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { setErr(email, 'Please enter a valid email address.'); ok = false; } else setErr(email, '');
-      if (msg.value.trim().length < 10) { setErr(msg, 'Please add a few details about your project.'); ok = false; } else setErr(msg, '');
-      if (!ok) {
-        setStatus('Please fix the highlighted fields.');
-        var bad = form.querySelector('[aria-invalid="true"]');
-        if (bad) bad.focus();
-        return;
-      }
-      if (form.elements._honey && form.elements._honey.value) return; // spam bot
+  function sendInquiry() {
+    var name = form.elements.name, email = form.elements.email, msg = form.elements.message;
+    var ok = true;
+    if (!name.value.trim()) { setErr(name, 'Please enter your name.'); ok = false; } else setErr(name, '');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { setErr(email, 'Please enter a valid email address.'); ok = false; } else setErr(email, '');
+    if (msg.value.trim().length < 10) { setErr(msg, 'Please add a few details about your project (at least 10 characters).'); ok = false; } else setErr(msg, '');
+    if (!ok) {
+      setStatus('Please fix the highlighted fields.', 'err');
+      var bad = form.querySelector('[aria-invalid="true"]');
+      if (bad) bad.focus();
+      return;
+    }
+    if (form.elements._honey && form.elements._honey.value) return; // spam bot
+    if (submitBtn.disabled) return;
 
-      var service = form.elements.service.value;
-      var payload = {
-        name: name.value.trim(),
-        email: email.value.trim(),
-        service: service,
-        budget: form.elements.budget.value || 'Not specified',
-        message: msg.value.trim(),
-        _subject: 'New portfolio inquiry: ' + service + ' — ' + name.value.trim(),
-        _replyto: email.value.trim(),
-        _template: 'table',
-        _captcha: 'false'
-      };
+    // FormSubmit only accepts messages from a page on a real web address.
+    if (location.protocol === 'file:') {
+      setStatus('The form only sends once the site is online (e.g. on GitHub Pages). Opened from your computer, it can\'t send. Please email ' + EMAIL + ' directly.', 'err');
+      return;
+    }
 
-      submitBtn.disabled = true;
-      setStatus('Sending your message…');
-      fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
+    var service = form.elements.service.value;
+    var payload = {
+      name: name.value.trim(),
+      email: email.value.trim(),
+      service: service,
+      budget: form.elements.budget.value || 'Not specified',
+      message: msg.value.trim(),
+      _subject: 'New portfolio inquiry: ' + service + ' — ' + name.value.trim(),
+      _replyto: email.value.trim(),
+      _template: 'table',
+      _captcha: 'false'
+    };
+
+    submitBtn.disabled = true;
+    setStatus('Sending your message…');
+
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, 15000);
+
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    })
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data }; }); })
+      .then(function (r) {
+        var m = (r.data && r.data.message) || '';
+        if (r.ok && String(r.data.success) === 'true') {
+          form.reset();
+          setStatus('Thank you! Your message has been sent. I\'ll reply to ' + payload.email + ' soon.', 'ok');
+        } else if (/activat/i.test(m)) {
+          setStatus('Almost there: this form must be activated once. Check the inbox (and spam) of ' + EMAIL + ' for the FormSubmit email and click "Activate Form", then send again.', 'err');
+        } else {
+          setStatus('Sorry, the message could not be sent' + (m ? ' (' + m + ')' : '') + '. Please email me directly at ' + EMAIL + '.', 'err');
+        }
       })
-        .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
-        .then(function (r) {
-          if (r.ok && String(r.data.success) === 'true') {
-            form.reset();
-            setStatus('Thank you! Your message has been sent. I\'ll reply to ' + payload.email + ' soon.', 'ok');
-          } else {
-            throw new Error((r.data && r.data.message) || 'Send failed');
-          }
-        })
-        .catch(function () {
-          setStatus('Sorry, the message could not be sent right now. Please email me directly at ' + EMAIL + '.');
-        })
-        .then(function () { submitBtn.disabled = false; });
+      .catch(function (err) {
+        var why = err && err.name === 'AbortError' ? 'the request timed out' : 'the connection was blocked or failed';
+        setStatus('Sorry, the message could not be sent (' + why + '). Please email me directly at ' + EMAIL + '.', 'err');
+      })
+      .then(function () { clearTimeout(timer); submitBtn.disabled = false; });
+  }
+
+  if (form) {
+    // Handle the button click directly. Some embedded previews block the
+    // browser's form "submit" event, so this makes the button always respond.
+    submitBtn.addEventListener('click', function (e) { e.preventDefault(); sendInquiry(); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); sendInquiry(); });
+    $$('input', form).forEach(function (inp) {
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); sendInquiry(); } });
     });
   }
 })();
